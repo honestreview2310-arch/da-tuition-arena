@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>DA Tuition · Class Adventure Arena</title>
+  <meta name="theme-color" content="#0f2957">
+  <meta name="robots" content="noindex, nofollow, noarchive">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="DA Arena">
+  <link rel="apple-touch-icon" href="assets/da_tuition_official_logo.png">
+  <link rel="icon" type="image/png" href="assets/da_tuition_official_logo.png">
+  <link rel="stylesheet" href="sunday_probability.css">
+</head>
+<body>
+  <a href="#main-content" class="skip-link visually-hidden">Skip to main content</a>
+  <p id="liveAnnouncer" role="status" class="visually-hidden"></p>
+
+  <header class="app-header">
+    <div class="header-inner">
+      <div class="header-brand">
+        <img src="assets/da_tuition_official_logo.png" alt="DA Tuition" class="header-logo">
+        <h1 id="headerClassTitle">DA Tuition · Classroom Arena</h1>
+      </div>
+      <div class="header-controls">
+        <button type="button" class="btn-header" id="btnOpenClassManager">📚 Classes</button>
+        <button type="button" class="btn-header btn-icon" id="btnSoundToggle" aria-label="Toggle sound" aria-pressed="true">🔊</button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main-content" class="app-main" tabindex="-1">
+    <nav class="tab-bar-wrap" aria-label="Primary workspace tabs">
+      <div class="tab-pills" role="tablist" aria-label="Classroom views">
+        <button type="button" role="tab" id="tabBtn-leaderboard" class="tab-pill" aria-selected="true" tabindex="0" data-panel="tab-leaderboard">
+          🏔️ Leaderboard
+        </button>
+        <button type="button" role="tab" id="tabBtn-points" class="tab-pill" aria-selected="false" tabindex="-1" data-panel="tab-points">
+          ✏️ Points
+        </button>
+      </div>
+    </nav>
+
+    <!-- TAB 1: LEADERBOARD (WORLD + RANKS) -->
+    <section role="tabpanel" id="tab-leaderboard" aria-labelledby="tabBtn-leaderboard" class="workspace-panel">
+      <section id="hubWelcomeBanner" class="card-surface hub-welcome-banner" aria-labelledby="hubWelcomeTitle" hidden>
+        <div>
+          <h2 id="hubWelcomeTitle">Welcome to DA Tuition Arena</h2>
+          <p class="muted-note">Paste your students’ names, pick cute animal mascots, group into teams, and race across 7 worlds.</p>
+        </div>
+        <div class="hub-welcome-actions">
+          <button type="button" class="btn-primary" id="btnHubCreateClass">➕ Create My Class</button>
+          <button type="button" class="btn-gold" id="btnHubLoadDemo">👀 Try Sample Class</button>
+        </div>
+      </section>
+
+      <div class="card-surface arena-bar" role="region" aria-label="Leaderboard controls">
+        <div class="segmented-control" role="group" aria-label="Competition mode">
+          <button type="button" class="seg-btn" id="btnModeStudents" aria-pressed="true">👤 Students</button>
+          <button type="button" class="seg-btn" id="btnModeTeams" aria-pressed="false">👥 Teams</button>
+        </div>
+
+        <div class="segmented-control" role="group" aria-label="Display mode">
+          <button type="button" class="seg-btn" id="btnViewWorld" aria-pressed="true">🌍 World</button>
+          <button type="button" class="seg-btn" id="btnViewRanks" aria-pressed="false">🏆 Ranks</button>
+        </div>
+
+        <button type="button" class="btn-soft" id="btnWorldPicker" popovertarget="worldPickerPopover" aria-haspopup="true" aria-expanded="false">🏔️ Mount</button>
+
+        <button type="button" class="btn-race" id="btnRaceNow">🧗 Hike Up!</button>
+      </div>
+
+      <div id="worldPickerPopover" class="tools-popover world-picker-popover" popover="auto" aria-label="Choose adventure world">
+        <div class="popover-title">Choose Adventure World (7 Themes)</div>
+        <div id="worldPickerGrid" class="world-picker-grid"></div>
+      </div>
+
+      <div id="teamRuleRow" class="team-rule-row" hidden>
+        <div class="segmented-control" role="group" aria-label="Team scoring rule">
+          <button type="button" class="seg-btn seg-sm" id="btnTeamAvg" aria-pressed="true">⚖️ Fair Average</button>
+          <button type="button" class="seg-btn seg-sm" id="btnTeamTotal" aria-pressed="false">➕ Total Points</button>
+        </div>
+        <button type="button" class="btn-link" id="btnEditTeamsQuick">Edit Teams</button>
+      </div>
+
+      <!-- WORLD STAGE VIEW -->
+      <section id="worldViewWrap" class="world-view-wrap" aria-label="3D adventure world">
+        <div id="hikeStageContainer" class="hike-stage-container">
+          <span id="stageSummitPill" class="stage-summit-pill">🏔️ #1 Summit Peak</span>
+          <div id="hikeStudentTags" class="hike-tags-layer"></div>
+        </div>
+        <p id="stageCaptionBar" class="stage-caption">Tap any explorer to cheer, or press Hike Up! to race.</p>
+      </section>
+
+      <!-- RANKS LIST VIEW -->
+      <section id="ranksViewWrap" class="ranks-view-wrap" aria-label="Ranked leaderboard" hidden>
+        <ol id="studentRanksList" class="simple-rank-list"></ol>
+        <ol id="teamRanksList" class="team-rank-list" hidden></ol>
+      </section>
+
+      <!-- TOP 3 PODIUM (BELOW STAGE / LIST) -->
+      <section id="podiumStage" class="podium-stage" aria-label="Top 3 leaders podium"></section>
+    </section>
+
+    <!-- TAB 2: GIVE POINTS -->
+    <section role="tabpanel" id="tab-points" aria-labelledby="tabBtn-points" class="workspace-panel" hidden>
+      <div class="points-head">
+        <div>
+          <h2 id="pointsHeading">Give Points</h2>
+          <p id="pointsCountMeta" class="muted-note">16 students</p>
+        </div>
+        <button type="button" class="btn-soft btn-sm" id="btnOpenResetDialog">🔄 Reset to 0</button>
+      </div>
+
+      <div id="pointsGrid" class="points-grid" aria-labelledby="pointsHeading"></div>
+    </section>
+  </main>
+
+  <!-- DIALOG: RESET POINTS CONFIRMATION -->
+  <dialog id="resetScoresDialog" closedby="any" aria-labelledby="resetDialogTitle">
+    <div class="dialog-head">
+      <h2 id="resetDialogTitle">Reset All Points to 0?</h2>
+      <form method="dialog">
+        <button type="submit" value="cancel" class="btn-soft btn-sm" autofocus>Cancel</button>
+      </form>
+    </div>
+    <div class="dialog-body">
+      <p>Every student’s score in this class will reset to <strong>0 points</strong>. Students, teams, and mascots will be kept.</p>
+      <div class="dialog-actions">
+        <button type="button" class="btn-soft" id="btnCancelResetScores">Cancel</button>
+        <button type="button" class="btn-danger" id="btnConfirmResetScores">Yes, Reset to 0</button>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- DIALOG: MASCOT AVATAR PICKER (34 CUTE ANIMALS) -->
+  <dialog id="avatarPickerDialog" closedby="any" aria-labelledby="avatarPickerTitle">
+    <div class="dialog-head">
+      <div>
+        <h2 id="avatarPickerTitle">🐾 Choose Mascot Avatar</h2>
+        <p class="muted-note" id="avatarPickerSubtitle">Pick a cute animal mascot</p>
+      </div>
+      <form method="dialog">
+        <button type="submit" value="close" class="btn-soft btn-sm" autofocus>Done</button>
+      </form>
+    </div>
+    <div class="dialog-body">
+      <div class="avatar-picker-toolbar">
+        <label for="inputAvatarSearch" class="visually-hidden">Search animal mascot</label>
+        <input type="search" id="inputAvatarSearch" class="text-input" placeholder="Search animal (e.g. unicorn, otter, frog, corgi)...">
+        <div class="segmented-control" role="group" aria-label="Filter mascot collection">
+          <button type="button" class="seg-btn seg-sm" id="btnAvatarFilterAll" aria-pressed="true">All (34)</button>
+          <button type="button" class="seg-btn seg-sm" id="btnAvatarFilterAnimated" aria-pressed="false">Animated (33)</button>
+          <button type="button" class="seg-btn seg-sm" id="btnAvatarFilterNew" aria-pressed="false">✨ Unicorn &amp; Bonus (17)</button>
+        </div>
+      </div>
+      <div id="avatarPickerGrid" class="avatar-grid"></div>
+    </div>
+  </dialog>
+
+  <!-- DIALOG: MULTI-CLASS, STUDENTS & TEAMS MANAGER -->
+  <dialog id="classManagerDialog" closedby="any" aria-labelledby="classManagerTitle">
+    <div class="dialog-head">
+      <div>
+        <h2 id="classManagerTitle">📚 Classes, Students &amp; Teams</h2>
+        <p class="muted-note">Switch classes, create a class in seconds, pick mascots, or organize teams.</p>
+      </div>
+      <form method="dialog">
+        <button type="submit" value="close" class="btn-soft btn-sm" autofocus>Done</button>
+      </form>
+    </div>
+    <div class="dialog-body">
+      <div class="segmented-control" role="group" aria-label="Class manager sections">
+        <button type="button" class="seg-btn seg-sm" id="btnMgrTabClasses" aria-pressed="true">📚 Classes</button>
+        <button type="button" class="seg-btn seg-sm" id="btnMgrTabRoster" aria-pressed="false">🐾 Students &amp; Avatars</button>
+        <button type="button" class="seg-btn seg-sm" id="btnMgrTabTeams" aria-pressed="false">👥 Teams</button>
+      </div>
+
+      <!-- PANE 1: CLASSES & 3-FIELD + NEW CLASS -->
+      <div id="mgrPaneClasses" class="mgr-pane">
+        <div id="mgrClassesList" class="mgr-classes-list"></div>
+
+        <form id="formCreateClass" class="create-class-card">
+          <h3>➕ Create a New Class</h3>
+          <div class="form-grid-2">
+            <div class="field-group">
+              <label for="inputNewClassName">Class Name</label>
+              <input type="text" id="inputNewClassName" placeholder="e.g. Saturday Year 9 Maths" required maxlength="70">
+            </div>
+            <div class="field-group">
+              <label for="selectNewClassWorld">Starting World</label>
+              <select id="selectNewClassWorld"></select>
+            </div>
+          </div>
+          <div class="field-group">
+            <label for="textareaNewClassRoster">Paste Student Names (one per line or comma-separated)</label>
+            <textarea id="textareaNewClassRoster" rows="4" placeholder="Maya Patel&#10;Liam Chen&#10;Zoe Nguyen&#10;Noah Kim"></textarea>
+            <span class="muted-note" id="newClassParsePreview">0 students detected · Auto-assigns cute mascots &amp; balanced teams</span>
+          </div>
+          <div class="dialog-actions">
+            <button type="submit" class="btn-primary">✨ Create Class</button>
+          </div>
+        </form>
+      </div>
+
+      <!-- PANE 2: STUDENTS & AVATARS -->
+      <div id="mgrPaneRoster" class="mgr-pane" hidden>
+        <div class="field-group">
+          <label for="inputEditClassName">Active Class Name</label>
+          <input type="text" id="inputEditClassName" class="text-input" maxlength="70">
+        </div>
+
+        <form id="formAddSingleStudent" class="add-student-row">
+          <label for="inputAddStudentName" class="visually-hidden">New student name</label>
+          <input type="text" id="inputAddStudentName" class="text-input" placeholder="Add new student name (e.g. Mia Nguyen)..." maxlength="50">
+          <button type="submit" class="btn-primary btn-sm">+ Add Student</button>
+        </form>
+        <p class="muted-note">Tap any mascot picture to change their avatar, or pick their team.</p>
+        <div id="mgrRosterList" class="mgr-roster-list"></div>
+      </div>
+
+      <!-- PANE 3: TEAMS BUILDER -->
+      <div id="mgrPaneTeams" class="mgr-pane" hidden>
+        <div class="team-controls-header">
+          <div class="field-group">
+            <label for="selectTeamCount">Number of Teams</label>
+            <select id="selectTeamCount">
+              <option value="2">2 Teams</option>
+              <option value="3">3 Teams</option>
+              <option value="4">4 Teams</option>
+              <option value="5">5 Teams</option>
+              <option value="6">6 Teams</option>
+            </select>
+          </div>
+          <div class="field-group">
+            <label for="selectTeamScoring">Team Scoring</label>
+            <select id="selectTeamScoring">
+              <option value="average">Fair Average (pts/student)</option>
+              <option value="total">Total Points</option>
+            </select>
+          </div>
+          <button type="button" class="btn-primary btn-sm" id="btnMgrAutoBalanceTeams">🎲 Auto-Balance Teams</button>
+        </div>
+        <div id="mgrTeamsList" class="mgr-teams-list"></div>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- DIALOG: IMPORT SHARED CLASS LINK -->
+  <dialog id="importClassDialog" closedby="any" aria-labelledby="importClassTitle">
+    <div class="dialog-head">
+      <h2 id="importClassTitle">📥 Open Shared Class?</h2>
+      <form method="dialog">
+        <button type="submit" value="cancel" class="btn-soft btn-sm" autofocus>Cancel</button>
+      </form>
+    </div>
+    <div class="dialog-body">
+      <p id="importClassPreviewText">Ready to load shared class.</p>
+      <div class="dialog-actions">
+        <button type="button" class="btn-soft" id="btnCancelImportClass">Cancel</button>
+        <button type="button" class="btn-primary" id="btnConfirmImportClass">Open Class</button>
+      </div>
+    </div>
+  </dialog>
+
+  <script>window.DA_HUB_MODE = true;</script>
+  <script type="module" src="sunday_probability.js"></script>
+</body>
+</html>

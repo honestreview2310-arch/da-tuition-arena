@@ -1,0 +1,72 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice">
+  <defs>
+    <linearGradient id="auroraSky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#0b1f3a"/>
+      <stop offset="50%" stop-color="#1e3a5f"/>
+      <stop offset="100%" stop-color="#2b5876"/>
+    </linearGradient>
+    <linearGradient id="ribbonGreen" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#34d399" stop-opacity="0.72"/>
+      <stop offset="50%" stop-color="#2dd4bf" stop-opacity="0.55"/>
+      <stop offset="100%" stop-color="#a78bfa" stop-opacity="0.15"/>
+    </linearGradient>
+    <linearGradient id="ribbonViolet" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#c084fc" stop-opacity="0.5"/>
+      <stop offset="60%" stop-color="#38bdf8" stop-opacity="0.45"/>
+      <stop offset="100%" stop-color="#34d399" stop-opacity="0.15"/>
+    </linearGradient>
+    <linearGradient id="snowSlope" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#f8fafc"/>
+      <stop offset="55%" stop-color="#dbeafe"/>
+      <stop offset="100%" stop-color="#93c5fd"/>
+    </linearGradient>
+    <linearGradient id="iceTrail" x1="0" y1="1" x2="0" y2="0">
+      <stop offset="0%" stop-color="#38bdf8"/>
+      <stop offset="50%" stop-color="#67e8f9"/>
+      <stop offset="100%" stop-color="#fef08a"/>
+    </linearGradient>
+    <filter id="auroraBlur" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur stdDeviation="22"/>
+    </filter>
+  </defs>
+
+  <rect width="1600" height="900" fill="url(#auroraSky)"/>
+
+  <!-- Glowing Northern Lights Curtains -->
+  <path d="M-80 260 Q280 80 620 190 T1240 120 T1680 210 L1680 350 Q1260 240 940 310 T300 280 L-80 390 Z"
+        fill="url(#ribbonGreen)" filter="url(#auroraBlur)"/>
+  <path d="M-60 150 Q340 240 720 110 T1380 185 T1680 90 L1680 210 Q1300 260 880 185 T220 290 L-60 240 Z"
+        fill="url(#ribbonViolet)" filter="url(#auroraBlur)"/>
+
+  <!-- Stars -->
+  <g fill="#ffffff" opacity="0.85">
+    <circle cx="140" cy="90" r="2.2"/><circle cx="310" cy="60" r="1.8"/><circle cx="480" cy="115" r="2.6"/>
+    <circle cx="1090" cy="80" r="2.4"/><circle cx="1270" cy="110" r="2"/><circle cx="1440" cy="70" r="2.8"/>
+    <circle cx="190" cy="215" r="1.8"/><circle cx="1390" cy="210" r="2.2"/>
+  </g>
+
+  <!-- Distant Icy Mountain Range -->
+  <polygon points="0,680 230,360 470,580 800,195 1130,570 1370,350 1600,660 1600,900 0,900" fill="#60a5fa" opacity="0.38"/>
+
+  <!-- Main Snow Peak & Crystal Summit (800, 175) -->
+  <path d="M180 880 C280 570, 510 290, 800 175 C1090 290, 1320 570, 1420 880 Z" fill="url(#snowSlope)"/>
+  <polygon points="800,105 845,175 800,210 755,175" fill="#67e8f9" opacity="0.92"/>
+  <polygon points="800,105 825,175 800,210" fill="#fef08a" opacity="0.55"/>
+
+  <!-- Glowing Icy Switchback Trail -->
+  <path d="M770 865 C585 785, 1110 705, 1070 610 C1030 520, 485 505, 515 415 C545 335, 1025 340, 945 260 C895 210, 840 220, 800 202"
+        fill="none" stroke="#ffffff" stroke-width="58" stroke-linecap="round" opacity="0.65"/>
+  <path d="M770 865 C585 785, 1110 705, 1070 610 C1030 520, 485 505, 515 415 C545 335, 1025 340, 945 260 C895 210, 840 220, 800 202"
+        fill="none" stroke="url(#iceTrail)" stroke-width="32" stroke-linecap="round" opacity="0.88"/>
+
+  <!-- Snowy Pine Meadow Base Camp Across Bottom (Y 76-100%) -->
+  <path d="M0 740 Q380 675 800 730 T1600 710 L1600 900 L0 900 Z" fill="#e0f2fe"/>
+  <path d="M0 795 Q450 745 920 795 T1600 775 L1600 900 L0 900 Z" fill="#bae6fd"/>
+
+  <!-- Snow-Frosted Evergreen Pines -->
+  <g fill="#0f766e">
+    <polygon points="105,785 150,655 195,785"/><polygon points="210,800 248,685 286,800"/>
+    <polygon points="1340,790 1380,670 1420,790"/><polygon points="1450,785 1495,645 1540,785"/>
+    <polygon points="365,620 392,540 419,620"/><polygon points="1185,615 1212,535 1239,615"/>
+  </g>
+</svg>
